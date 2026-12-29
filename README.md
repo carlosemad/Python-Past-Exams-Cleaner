@@ -23,3 +23,8 @@ During exam preparation, students often need clean copies of past papers to prac
    ```bash
    git clone [https://github.com/your-username/past-exams-cleaner.git](https://github.com/your-username/past-exams-cleaner.git)
    cd past-exams-cleaner
+   ```
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Carlos Habib.
