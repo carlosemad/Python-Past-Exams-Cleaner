@@ -1,29 +1,40 @@
 # Past Exams Cleaner
 
-A lightweight, automated Python tool designed to sanitize academic `.docx` files by programmatically stripping out specific solution blocks or instructional content while preserving 100% of the original complex formatting.
+A Python command-line tool that removes the "Solution:" blocks from GIU exam `.docx` files and leaves blank lines in their place, so the exam can be used for practice.
 
-## 🚀 The Problem & Solution
-During exam preparation, students often need clean copies of past papers to practice effectively. Manually deleting solutions or headers from hundreds of pages is highly repetitive and prone to human error. 
+## Install
 
-**Past Exams Cleaner** automates this workflow. It parses Microsoft Word documents, identifies target blocks (like bold subheadings or specific text markers), and removes them without breaking the document's native XML styling and structural integrity.
+```bash
+git clone https://github.com/carlosemad/Python-Past-Exams-Cleaner.git
+cd Python-Past-Exams-Cleaner
+pip install python-docx
+```
 
-## ✨ Key Features
-* **Automated Content Redaction:** Scans documents for user-defined triggers to delete content.
-* **100% Style Preservation:** Leverages advanced handling of the `python-docx` library to keep fonts, tables, margins, and complex alignments perfectly intact.
-* **Optimized Local Execution:** Built as a pure-Python command-line utility for speed and offline security.
+## Use
 
-## 🛠️ Tech Stack
-* **Language:** Python 3.x
-* **Core Library:** `python-docx` (for manipulating OpenXML Word files)
-* **Environment:** Linux / Windows Terminal
+Clean every `.docx` in a folder. Each result is saved beside the original as `<name>-cleaned.docx`:
 
-## 📦 Installation & Setup
+```bash
+python cleaner.py --folder path/to/folder
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/your-username/past-exams-cleaner.git](https://github.com/your-username/past-exams-cleaner.git)
-   cd past-exams-cleaner
-   ```
+Clean one file:
+
+```bash
+python cleaner.py input.docx output.docx
+```
+
+| Option | What it does |
+|---|---|
+| `--blank-lines N` | Blank lines left for each answer (default 8) |
+| `--pdf` | Also saves each result as a PDF. Needs LibreOffice |
+
+## What it recognises
+
+- "Solution:" headings in the "Heading 1" style
+- "Solution:" as a normal paragraph, or at the end of a question
+
+If a whole document is in italics, the tool removes the italics before cleaning it.
 
 ## License
 
